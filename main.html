@@ -1,0 +1,298 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#eee8ff">
+    <meta name="description" content="Наш маленький мир — история Арины и Тимура.">
+    <title>Арина и Тимур ♡ Наш маленький мир</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="main.css">
+    <script src="loading.js"></script>
+    <script src="main.js" defer></script>
+</head>
+<body>
+
+    <div class="welcome-screen" id="welcome-screen">
+        <div class="welcome-orb welcome-orb-one"></div>
+        <div class="welcome-orb welcome-orb-two"></div>
+        <div class="welcome-stars"></div>
+        <div class="welcome-content">
+            <span class="welcome-eyebrow">МАЛЕНЬКИЙ МИР ДЛЯ ДВОИХ</span>
+            <h1>Добро пожаловать<br>в наш маленький мир</h1>
+            <span class="welcome-heart">♡</span>
+            <p>Здесь живёт наша история</p>
+        </div>
+    </div>
+
+    <div class="site-shell" id="site-shell">
+
+        <header class="navbar">
+            <a href="main.html" class="brand">Арина <span>и</span> Тимур <i>♡</i></a>
+
+            <button class="menu-toggle" id="menu-toggle" aria-label="Открыть меню" aria-expanded="false">
+                <span></span>
+                <span></span>
+            </button>
+
+            <nav class="nav-links" id="nav-links">
+                <a href="main.html" class="nav-link active">Главная</a>
+                <a href="about.html" class="nav-link">О нас</a>
+                <a href="future.html" class="nav-link">Наше будущее</a>
+                <a href="quiz.html" class="nav-link">Тест</a>
+                <a href="game.html" class="nav-link">Мини-игра</a>
+            </nav>
+        </header>
+
+        <main>
+
+            <section class="hero section-reveal" id="home">
+                <div class="hero-background">
+                    <div class="hero-glow hero-glow-one"></div>
+                    <div class="hero-glow hero-glow-two"></div>
+                    <div class="hero-grid"></div>
+                </div>
+
+                <div class="hero-content">
+                    <div class="hero-label">
+                        <span class="label-star">✧</span>
+                        НАША МАЛЕНЬКАЯ ВСЕЛЕННАЯ
+                        <span class="label-star">✧</span>
+                    </div>
+
+                    <h1>
+                        В огромном мире<br>
+                        <span>есть наша</span>
+                        <em>маленькая вселенная.</em>
+                    </h1>
+
+                    <p class="hero-description">
+                        Среди миллионов историй есть одна, которую мне хочется
+                        проживать снова и снова. И это наша история, Ариша.
+                    </p>
+
+                    <a href="#our-time" class="primary-button">
+                        Исследовать наш мир
+                        <span>↗</span>
+                    </a>
+
+                    <div class="hero-bottom-note">
+                        <span class="note-line"></span>
+                        ИСТОРИЯ, СОЗДАННАЯ ДВУМЯ СЕРДЦАМИ
+                        <span class="note-line"></span>
+                    </div>
+                </div>
+
+                <div class="floating-star star-one">✦</div>
+                <div class="floating-star star-two">✧</div>
+                <div class="floating-star star-three">✦</div>
+                <div class="floating-star star-four">✧</div>
+
+                <div class="hero-scroll">
+                    <span>ЛИСТАЙ ВНИЗ</span>
+                    <div class="scroll-line"></div>
+                </div>
+            </section>
+
+            <section class="time-section section-reveal" id="our-time">
+                <div class="section-heading">
+                    <span class="section-kicker">ВАЖНА КАЖДАЯ СЕКУНДА</span>
+                    <h2>Время, которое <em>принадлежит нам</em></h2>
+                    <p>С каждой секундой наша история становится немного длиннее.</p>
+                </div>
+
+                <div class="counter-card">
+                    <div class="counter-decoration counter-decoration-one">✧</div>
+                    <div class="counter-decoration counter-decoration-two">✦</div>
+
+                    <div class="counter-top">
+                        <span class="counter-heart">♡</span>
+                        <span>НАША ИСТОРИЯ НАЧАЛАСЬ</span>
+                        <span class="counter-heart">♡</span>
+                    </div>
+
+                    <div class="counter-date">08 · 06 · 2026</div>
+
+                    <div class="counter-grid">
+                        <div class="counter-item">
+                            <span class="counter-number" id="years">0</span>
+                            <span class="counter-label">лет</span>
+                        </div>
+                        <div class="counter-item">
+                            <span class="counter-number" id="months">0</span>
+                            <span class="counter-label">месяцев</span>
+                        </div>
+                        <div class="counter-item">
+                            <span class="counter-number" id="days">0</span>
+                            <span class="counter-label">дней</span>
+                        </div>
+                        <div class="counter-item">
+                            <span class="counter-number" id="hours">0</span>
+                            <span class="counter-label">часов</span>
+                        </div>
+                        <div class="counter-item">
+                            <span class="counter-number" id="minutes">0</span>
+                            <span class="counter-label">минут</span>
+                        </div>
+                        <div class="counter-item">
+                            <span class="counter-number" id="seconds">0</span>
+                            <span class="counter-label">секунд</span>
+                        </div>
+                    </div>
+
+                    <div class="counter-bottom">
+                        И это только начало нашей истории
+                        <span>♡</span>
+                    </div>
+                </div>
+            </section>
+
+            <section class="gallery-section section-reveal" id="gallery">
+                <div class="section-heading">
+        
+                    <h2>Немного о <em>самой любимой</em></h2>
+                    <p>Некоторые моменты хочется рассматривать бесконечно.</p>
+                </div>
+
+                <div class="gallery-grid gallery-collages">
+                    <article class="memory-card memory-card-large">
+                        <div class="memory-image-wrap memory-collage collage-babies">
+                            <img class="collage-photo collage-back" src="photos/baby_princess.PNG" alt="Арина в детстве в платье" loading="lazy" decoding="async">
+                            <img class="collage-photo collage-front" src="photos/little_baby_look.JPG" alt="Маленькая Арина" loading="lazy" decoding="async">
+                            <span class="sparkle sparkle-one">✦</span>
+                            <span class="sparkle sparkle-two">✧</span>
+                        </div>
+                        <div class="memory-caption">
+                            <h3>Маленькая принцесса</h3>
+                            <p>«Даже тогда, совсем крошечной, ты была такой очаровательной. Смотрю на эти фотографии и думаю, что ты с самого детства была особенной. И мне невероятно приятно видеть, какой прекрасной девочкой ты росла».</p>
+                        </div>
+                    </article>
+
+                    <article class="memory-card memory-card-small">
+                        <div class="memory-image-wrap memory-collage collage-happy">
+                            <img class="collage-photo collage-back" src="photos/happy_ballon.JPG" alt="Счастливая Арина с шариками" loading="lazy" decoding="async">
+                            <img class="collage-photo collage-front" src="photos/closed_eyes.JPG" alt="Смущённая Арина" loading="lazy" decoding="async">
+                            <span class="sparkle sparkle-three">✧</span>
+                        </div>
+                        <div class="memory-caption">
+                            <h3>Моя радость</h3>
+                            <p>«Мне нравится рассматривать твои фотографии и замечать, какая ты разная. Твои улыбки, задумчивые взгляды, смешные выражения лица и даже самые неожиданные эмоции. В каждом твоём настроении есть что-то, от чего я не могу перестать улыбаться».</p>
+                        </div>
+                    </article>
+
+                    <article class="memory-card memory-card-large">
+                        <div class="memory-image-wrap memory-collage collage-summer">
+                            <img class="collage-photo collage-back" src="photos/beach_photo.JPG" alt="Арина на пляже" loading="lazy" decoding="async">
+                            <img class="collage-photo collage-middle" src="photos/withCat.JPG" alt="Арина со своей кошкой" loading="lazy" decoding="async">
+                            <img class="collage-photo collage-front" src="photos/photo_up.JPG" alt="Милое селфи Арины" loading="lazy" decoding="async">
+                            <span class="sparkle sparkle-one">✦</span>
+                            <span class="sparkle sparkle-two">✧</span>
+                        </div>
+                        <div class="memory-caption">
+                            <h3>Её прекрасные мгновения</h3>
+                            <p>«Каждый снимок открывает тебя немного с другой стороны. Где-то ты особенно милая, где-то невероятно красивая, а где-то просто такая родная и любимая. И сколько бы фотографий я ни увидел, мне всё равно хочется рассматривать каждую снова и снова».</p>
+                        </div>
+                    </article>
+
+                    <article class="memory-card memory-card-small">
+                        <div class="memory-image-wrap memory-collage collage-glasses">
+                            <img class="collage-photo collage-back" src="photos/school_glasses.JPG" alt="Арина в школьных очках">
+                            <img class="collage-photo collage-front" src="photos/baby_glasses.JPG" alt="Маленькая Арина в очках">
+                            <span class="sparkle sparkle-three">✧</span>
+                        </div>
+                        <div class="memory-caption">
+                            <h3>Крутая моя!</h3>
+                            <p>«В тебе удивительным образом сочетается столько всего! Нежность, очарование, красота и свой особенный характер. Ты можешь быть забавной, серьёзной, скромной или невероятно милой. И все эти стороны делают тебя именно той девочкой, которую я так сильно люблю».</p>
+                        </div>
+                    </article>
+
+                    <article class="memory-card memory-card-large">
+                        <div class="memory-image-wrap memory-collage collage-details">
+                            <img class="collage-photo collage-back" src="photos/eyes.JPG" alt="Глаза Арины" loading="lazy" decoding="async">
+                            <img class="collage-photo collage-front" src="photos/lips.JPG" alt="Улыбка Арины" loading="lazy" decoding="async">
+                            <span class="sparkle sparkle-one">✦</span>
+                            <span class="sparkle sparkle-two">✧</span>
+                        </div>
+                        <div class="memory-caption">
+                            <h3>Ты прекрасна до мелочей</h3>
+                            <p>«Я замечаю даже те мелочи, о которых ты сама, возможно, никогда не задумываешься. Твои глазки, улыбку, мимику, взгляды и то, как ты получаешься на фотографиях. Для меня нет незначительных деталей, когда речь идёт о тебе. Мне дорого абсолютно всё, что делает тебя тобой».</p>
+                        </div>
+                    </article>
+                </div>
+
+                <div class="gallery-note">
+                    <span>✧</span>
+                    Каждая фотография — маленькая частичка моего любимого человека.
+                    <span>✧</span>
+                </div>
+            </section>
+
+            <section class="explore-section section-reveal" id="explore">
+                <div class="section-heading">
+                    <span class="section-kicker">ДАВАЙ ОГЛЯДИМСЯ ВОКРУГ</span>
+                    <h2>Куда отправимся <em>дальше?</em></h2>
+                    <p>В нашем мире ещё столько всего интересного.</p>
+                </div>
+
+                <div class="destination-grid">
+
+                    <a href="about.html" class="destination-card destination-about">
+                        <div class="destination-number">01</div>
+                        <div class="destination-icon">♡</div>
+                        <div class="destination-content">
+                            <span>НАША ИСТОРИЯ</span>
+                            <h3>О нас</h3>
+                            <p>История знакомства, наши чувства и моменты, которые привели нас друг к другу.</p>
+                            <div class="destination-link">Узнать нашу историю <span>↗</span></div>
+                        </div>
+                        <div class="destination-decoration">✧</div>
+                    </a>
+
+                    <a href="future.html" class="destination-card destination-future">
+                        <div class="destination-number">02</div>
+                        <div class="destination-icon">✧</div>
+                        <div class="destination-content">
+                            <span>НАШИ МЕЧТЫ</span>
+                            <h3>Наше будущее</h3>
+                            <p>Мечты, совместные путешествия и всё прекрасное, что ещё впереди.</p>
+                            <div class="destination-link">Заглянуть в будущее <span>↗</span></div>
+                        </div>
+                        <div class="destination-decoration">✦</div>
+                    </a>
+
+                    <a href="quiz.html" class="destination-card destination-quiz">
+                        <div class="destination-number">03</div>
+                        <div class="destination-icon">✿</div>
+                        <div class="destination-content">
+                            <span>НЕБОЛЬШОЕ ИСПЫТАНИЕ</span>
+                            <h3>Маленький тест</h3>
+                            <p>Несколько вопросов о нас. Проверим, насколько хорошо ты знаешь нашу историю.</p>
+                            <div class="destination-link">Попробовать <span>↗</span></div>
+                        </div>
+                        <div class="destination-decoration">♡</div>
+                    </a>
+
+                    <a href="game.html" class="destination-card destination-game">
+                        <div class="destination-number">04</div>
+                        <div class="destination-icon">☄</div>
+                        <div class="destination-content">
+                            <span>ДАВАЙ ИГРАТЬ</span>
+                            <h3>Мини-игра</h3>
+                            <p>Попробуй меня поймать! Но предупреждаю: я просто так не сдамся.</p>
+                            <div class="destination-link">Начать игру <span>↗</span></div>
+                        </div>
+                        <div class="destination-decoration">✧</div>
+                    </a>
+
+                </div>
+            </section>
+
+        </main>
+
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,140 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#eee8ff">
+    <meta name="description" content="Небольшое романтическое испытание для Арины от Тимура.">
+    <title>Наш маленький мир</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="main.css">
+    <script src="loading.js"></script>
+    <script src="main.js" defer></script>
+    <script src="quiz.js" defer></script>
+</head>
+<body>
+
+    <div class="welcome-screen" id="welcome-screen">
+        <div class="welcome-orb welcome-orb-one"></div>
+        <div class="welcome-orb welcome-orb-two"></div>
+        <div class="welcome-stars"></div>
+        <div class="welcome-content">
+            <span class="welcome-eyebrow">НЕБОЛЬШОЕ ИСПЫТАНИЕ</span>
+            <h1>Насколько хорошо<br>ты знаешь нашу историю?</h1>
+            <span class="welcome-heart">♡</span>
+            <p>Посмотрим, что ты помнишь, моя хорошая</p>
+        </div>
+    </div>
+
+    <div class="site-shell" id="site-shell">
+
+        <header class="navbar">
+            <a href="main.html" class="brand">Арина <span>и</span> Тимур <i>♡</i></a>
+
+            <button class="menu-toggle" id="menu-toggle" aria-label="Открыть меню" aria-expanded="false">
+                <span></span>
+                <span></span>
+            </button>
+
+            <nav class="nav-links" id="nav-links">
+                <a href="main.html" class="nav-link">Главная</a>
+                <a href="about.html" class="nav-link">О нас</a>
+                <a href="future.html" class="nav-link">Наше будущее</a>
+                <a href="quiz.html" class="nav-link active">Тест</a>
+                <a href="game.html" class="nav-link">Мини-игра</a>
+            </nav>
+        </header>
+
+        <main>
+
+            <section class="hero section-reveal">
+                <div class="hero-background">
+                    <div class="hero-glow hero-glow-one"></div>
+                    <div class="hero-glow hero-glow-two"></div>
+                    <div class="hero-grid"></div>
+                </div>
+
+                <div class="hero-content">
+                    <div class="hero-label">
+                        <span class="label-star">✧</span>
+                        ТОЛЬКО ДЛЯ АРИШИ
+                        <span class="label-star">✧</span>
+                    </div>
+
+                    <h1>
+                        Маленькая проверка<br>
+                        <span>твоих знаний</span>
+                        <em>о нас двоих.</em>
+                    </h1>
+
+                    <p class="hero-description">
+                        Здесь собраны вопросы о нашей истории,
+                        важных датах и маленьких моментах.
+                        Посмотрим, насколько хорошо ты знаешь
+                        своего любимого человека!
+                    </p>
+
+                    <a href="#quiz-area" class="primary-button">
+                        Начать испытание
+                        <span>↗</span>
+                    </a>
+
+                    <div class="hero-bottom-note">
+                        <span class="note-line"></span>
+                        ГЛАВНОЕ — НЕ ВОЛНУЙСЯ
+                        <span class="note-line"></span>
+                    </div>
+                </div>
+
+                <div class="floating-star star-one">✦</div>
+                <div class="floating-star star-two">✧</div>
+                <div class="floating-star star-three">✦</div>
+                <div class="floating-star star-four">✧</div>
+
+                <div class="hero-scroll">
+                    <span>ЛИСТАЙ ВНИЗ</span>
+                    <div class="scroll-line"></div>
+                </div>
+            </section>
+
+            <section class="explore-section section-reveal" id="quiz-area">
+                <div class="section-heading">
+                    <span class="section-kicker">ТВОЁ МАЛЕНЬКОЕ ИСПЫТАНИЕ</span>
+                    <h2>Готова проверить <em>себя?</em></h2>
+                    <p>Вспоминай внимательно. Некоторые вопросы могут оказаться с подвохом.</p>
+                </div>
+
+                <div class="counter-card">
+                    <div class="counter-decoration counter-decoration-one">✧</div>
+                    <div class="counter-decoration counter-decoration-two">✦</div>
+
+                    <div class="counter-top">
+                        <span class="counter-heart">♡</span>
+                        <span>ПРАВИЛА НАШЕГО ТЕСТА</span>
+                        <span class="counter-heart">♡</span>
+                    </div>
+
+                    <div class="counter-date">ВСЕГО 8 ВОПРОСОВ</div>
+
+                    <div class="counter-bottom">
+                        За каждый правильный ответ ты получишь балл
+                        <span>♡</span>
+                    </div>
+                </div>
+
+                <div class="gallery-note">
+                    <span>✧</span>
+                    И помни: даже если ошибёшься, я всё равно тебя люблю.
+                    <span>✧</span>
+                </div>
+            </section>
+
+        </main>
+
+    </div>
+
+</body>
+</html>

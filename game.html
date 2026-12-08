@@ -1,0 +1,322 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#eee8ff">
+    <meta name="description" content="Маленькая игра Арины и Тимура.">
+    <title>Наш маленький мир</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="main.css">
+
+    <style>
+        .chase-page {
+            width: min(1100px, calc(100% - 36px));
+            margin: 0 auto;
+            padding: 55px 0 90px;
+        }
+
+        .chase-heading {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .chase-eyebrow {
+            color: #a17acb;
+            font-size: 0.82rem;
+            font-weight: 700;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+        }
+
+        .chase-heading h1 {
+            color: #594477;
+            font-family: var(--serif);
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            font-weight: 500;
+            line-height: 1.15;
+            margin: 0 0 14px;
+        }
+
+        .chase-heading p {
+            color: #827294;
+            font-size: 1rem;
+            line-height: 1.7;
+            max-width: 650px;
+            margin: 0 auto;
+        }
+
+        .chase-card {
+            padding: clamp(14px, 3vw, 26px);
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            border-radius: 30px;
+            background: rgba(255, 255, 255, 0.58);
+            box-shadow: 0 20px 65px rgba(116, 85, 157, 0.14);
+            backdrop-filter: blur(18px);
+        }
+
+        .chase-stats {
+            display: flex;
+            justify-content: center;
+            gap: 14px;
+            margin-bottom: 18px;
+        }
+
+        .chase-stat {
+            min-width: 125px;
+            padding: 12px 20px;
+            text-align: center;
+            border: 1px solid rgba(190, 164, 224, 0.3);
+            border-radius: 18px;
+            background: rgba(255, 255, 255, 0.72);
+        }
+
+        .chase-stat span {
+            display: block;
+            color: #9b84b2;
+            font-size: 0.76rem;
+            margin-bottom: 4px;
+        }
+
+        .chase-stat strong {
+            color: #654d83;
+            font-size: 1.35rem;
+        }
+
+        .chase-arena-wrap {
+            position: relative;
+            overflow: hidden;
+            border: 2px solid rgba(255, 255, 255, 0.9);
+            border-radius: 24px;
+            background: #e9e0fa;
+            box-shadow: inset 0 0 35px rgba(151, 119, 190, 0.12);
+        }
+
+        #chase-canvas {
+            display: block;
+            width: 100%;
+            height: clamp(360px, 58vw, 570px);
+            cursor: crosshair;
+            touch-action: none;
+        }
+
+        .chase-overlay {
+            position: absolute;
+            inset: 0;
+            z-index: 2;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            background: rgba(240, 232, 252, 0.68);
+            backdrop-filter: blur(9px);
+            transition: opacity 0.3s ease, visibility 0.3s ease;
+        }
+
+        .chase-overlay.is-hidden {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+
+        .chase-modal {
+            width: min(430px, 100%);
+            padding: 30px 25px;
+            border: 1px solid rgba(255, 255, 255, 0.9);
+            border-radius: 26px;
+            background: rgba(255, 255, 255, 0.9);
+            box-shadow: 0 18px 55px rgba(103, 77, 140, 0.18);
+            text-align: center;
+        }
+
+        .chase-modal-emoji {
+            font-size: 3rem;
+            margin-bottom: 12px;
+        }
+
+        .chase-modal h2 {
+            color: #604879;
+            font-family: var(--serif);
+            font-size: 2rem;
+            font-weight: 600;
+            margin: 0 0 12px;
+        }
+
+        .chase-modal p {
+            color: #887795;
+            line-height: 1.65;
+            margin: 0 0 22px;
+        }
+
+        .chase-button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 48px;
+            padding: 12px 28px;
+            border: 0;
+            border-radius: 999px;
+            color: white;
+            background: linear-gradient(135deg, #b58cde, #e5a8d0);
+            box-shadow: 0 8px 22px rgba(174, 132, 204, 0.28);
+            font: inherit;
+            font-weight: 700;
+            cursor: pointer;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .chase-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 26px rgba(174, 132, 204, 0.38);
+        }
+
+        .chase-controls {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px 20px;
+            margin-top: 18px;
+            color: #89769d;
+            font-size: 0.88rem;
+            text-align: center;
+        }
+
+        .chase-controls span {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+        }
+
+        .chase-hint {
+            margin: 18px 0 0;
+            color: #a08eaf;
+            font-size: 0.82rem;
+            text-align: center;
+        }
+
+        @media (max-width: 600px) {
+            .chase-page {
+                width: min(100% - 22px, 1100px);
+                padding-top: 35px;
+            }
+
+            .chase-card {
+                padding: 12px;
+                border-radius: 23px;
+            }
+
+            .chase-stats {
+                gap: 8px;
+            }
+
+            .chase-stat {
+                min-width: 0;
+                flex: 1;
+                padding: 10px 8px;
+            }
+
+            #chase-canvas {
+                height: 440px;
+            }
+
+            .chase-heading p {
+                font-size: 0.92rem;
+            }
+        }
+    </style>
+
+    <script src="loading.js"></script>
+    <script src="main.js" defer></script>
+    <script src="game.js" defer></script>
+</head>
+<body>
+
+    <div class="welcome-screen" id="welcome-screen">
+        <div class="welcome-orb welcome-orb-one"></div>
+        <div class="welcome-orb welcome-orb-two"></div>
+        <div class="welcome-stars"></div>
+
+        <div class="welcome-content">
+            <span class="welcome-eyebrow">НАША МАЛЕНЬКАЯ ИГРА</span>
+            <h1>Приготовься<br>к погоне!</h1>
+            <span class="welcome-heart">♡</span>
+            <p>Арина и Тимур. Скушает ли она его?</p>
+        </div>
+    </div>
+
+    <div class="site-shell" id="site-shell">
+
+        <header class="navbar">
+            <a href="main.html" class="brand">Арина <span>и</span> Тимур <i>♡</i></a>
+
+            <button class="menu-toggle" id="menu-toggle" aria-label="Открыть меню" aria-expanded="false">
+                <span></span>
+                <span></span>
+            </button>
+
+            <nav class="nav-links" id="nav-links">
+                <a href="main.html" class="nav-link">Главная</a>
+                <a href="about.html" class="nav-link">О нас</a>
+                <a href="future.html" class="nav-link">Наше будущее</a>
+                <a href="quiz.html" class="nav-link">Тест</a>
+                <a href="game.html" class="nav-link active">Мини-игра</a>
+            </nav>
+        </header>
+
+        <main class="chase-page">
+
+            <header class="chase-heading">
+                <div class="chase-eyebrow">НАША МАЛЕНЬКАЯ АРКАДА</div>
+                <h1>Арина охотится за Тимуром ♡</h1>
+                <p>Тимур опять куда-то убегает, а Арина решила его поймать. Помоги ей догнать своего любимого!</p>
+            </header>
+
+            <section class="chase-card">
+
+                <div class="chase-stats">
+                    <div class="chase-stat">
+                        <span>Время погони</span>
+                        <strong id="chase-time">30 секунд</strong>
+                    </div>
+                    <div class="chase-stat">
+                        <span>Статус</span>
+                        <strong id="chase-status">Готова?</strong>
+                    </div>
+                </div>
+
+                <div class="chase-arena-wrap">
+    <canvas id="chase-canvas" aria-label="Игровое поле: Арина преследует Тимура"></canvas>
+
+    <div class="chase-overlay" id="chase-overlay">
+        <div class="chase-modal">
+            <div class="chase-modal-emoji" id="chase-modal-emoji">
+                <img src="photos/bubu_run.gif" alt="Бубу бежит" class="chase-bubu-gif">
+            </div>
+            <h2 id="chase-modal-title">Тимур, тебе не убежать!</h2>
+            <p id="chase-modal-text">Управляй Ариной с помощью мыши. Тимур будет пытаться убежать от неё. У тебя есть 30 секунд, чтобы его поймать!</p>
+            <button class="chase-button" id="chase-start">Начать погоню ❤️</button>
+        </div>
+    </div>
+</div>
+
+                <div class="chase-controls">
+                    <span>🖱️ Двигай курсор, чтобы управлять Ариной</span>
+                    <span>💗 Поймай Тимура за 30 секунд</span>
+                </div>
+
+                <p class="chase-hint">Тимур думает, что сможет убежать. Как же он ошибается... 😈</p>
+
+            </section>
+
+        </main>
+
+    </div>
+
+</body>
+</html>

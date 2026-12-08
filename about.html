@@ -1,0 +1,745 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#eee8ff">
+    <meta name="description" content="История Арины и Тимура — с чего всё начиналось и как мы нашли друг друга.">
+    <title>Наш маленький мир</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="main.css">
+
+    <style>
+        .story-book {
+            grid-column: 1 / -1;
+            width: 100%;
+            max-width: 650px;
+            margin: 0 auto;
+        }
+
+        .story-book-cover {
+            position: relative;
+            width: 100%;
+            height: 360px;
+            padding: 25px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: #fff;
+            border: 1px solid rgba(255,255,255,0.4);
+            border-radius: 8px;
+            background:
+                radial-gradient(circle at 20% 20%, rgba(255,255,255,0.2), transparent 30%),
+                radial-gradient(circle at 80% 80%, rgba(255,255,255,0.16), transparent 30%),
+                linear-gradient(135deg, #7160a8, #a99ae9 55%, #8172bd);
+            box-shadow:
+                inset 0 0 0 8px rgba(255,255,255,0.12),
+                inset 0 0 0 10px rgba(255,255,255,0.08),
+                0 25px 70px rgba(91, 69, 145, 0.16);
+            cursor: pointer;
+            font-family: 'Cormorant Garamond', serif;
+            transition: filter 0.3s ease, transform 0.3s ease;
+        }
+
+        .story-book-cover::before,
+        .story-book-cover::after {
+            content: "✧";
+            position: absolute;
+            color: rgba(255,255,255,0.65);
+            font-size: 25px;
+        }
+
+        .story-book-cover::before {
+            top: 22px;
+            left: 24px;
+        }
+
+        .story-book-cover::after {
+            bottom: 22px;
+            right: 24px;
+        }
+
+        .story-book-cover:hover {
+            filter: brightness(1.07);
+            transform: translateY(-4px);
+        }
+
+        .story-book-cover-inner {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 11px;
+        }
+
+        .story-book-cover-kicker {
+            font-family: 'Manrope', sans-serif;
+            font-size: 9px;
+            font-weight: 700;
+            letter-spacing: 3px;
+            opacity: 0.85;
+        }
+
+        .story-book-cover-title {
+            font-size: clamp(36px, 5vw, 55px);
+            font-weight: 500;
+            line-height: 0.95;
+        }
+
+        .story-book-cover-heart {
+            font-size: 27px;
+            margin: 2px 0;
+        }
+
+        .story-book-cover-subtitle {
+            font-family: 'Manrope', sans-serif;
+            font-size: 13px;
+            letter-spacing: 1px;
+            opacity: 0.9;
+        }
+
+        .story-book-cover-action {
+            margin-top: 15px;
+            padding: 10px 22px;
+            border: 1px solid rgba(255,255,255,0.65);
+            border-radius: 50px;
+            background: rgba(255,255,255,0.13);
+            color: #fff;
+            font-family: 'Manrope', sans-serif;
+            font-size: 12px;
+            letter-spacing: 1px;
+            transition: background 0.3s ease, transform 0.3s ease;
+        }
+
+        .story-book-cover:hover .story-book-cover-action {
+            background: rgba(255,255,255,0.25);
+            transform: translateY(-3px);
+        }
+
+        .story-book-modal {
+            position: fixed;
+            inset: 0;
+            z-index: 99999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-sizing: border-box;
+            padding: 85px 20px 30px;
+            background: rgba(24, 18, 39, 0.88);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+            transition: opacity 0.4s ease, visibility 0.4s ease;
+        }
+
+        .story-book-modal.active {
+            opacity: 1;
+            visibility: visible;
+            pointer-events: auto;
+        }
+
+        .story-book-modal-close {
+            position: absolute;
+            top: 25px;
+            right: 32px;
+            z-index: 10;
+            width: 48px;
+            height: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid rgba(255,255,255,0.25);
+            border-radius: 50%;
+            background: rgba(255,255,255,0.1);
+            color: #fff;
+            font-family: 'Manrope', sans-serif;
+            font-size: 29px;
+            font-weight: 300;
+            line-height: 1;
+            cursor: pointer;
+            transition: background 0.3s ease, transform 0.3s ease;
+        }
+
+        .story-book-modal-close:hover {
+            background: rgba(255,255,255,0.22);
+            transform: rotate(90deg);
+        }
+
+        .story-book-modal-content {
+            position: relative;
+            width: 100%;
+            max-width: 760px;
+            height: 100%;
+            max-height: calc(100vh - 125px);
+            overflow-y: auto;
+            overscroll-behavior: contain;
+            scrollbar-width: thin;
+            scrollbar-color: #b69ae8 #eee7f8;
+            scroll-behavior: smooth;
+            padding: 18px;
+            box-sizing: border-box;
+            border-radius: 7px;
+            background:
+                radial-gradient(circle at 10% 10%, rgba(205,185,222,0.18), transparent 35%),
+                linear-gradient(135deg, #fffdf9, #f8f1f7);
+            box-shadow:
+                0 30px 100px rgba(0,0,0,0.35),
+                inset 0 0 50px rgba(145,117,157,0.07);
+        }
+
+        .story-book-modal-content::-webkit-scrollbar {
+            width: 18px;
+        }
+
+        .story-book-modal-content::-webkit-scrollbar-track {
+            background: linear-gradient(
+                180deg,
+                #f8f2ff 0%,
+                #e9def8 50%,
+                #f8f2ff 100%
+            );
+            border-radius: 20px;
+            border: 1px solid rgba(174, 145, 220, 0.25);
+            margin: 12px 2px;
+        }
+
+        .story-book-modal-content::-webkit-scrollbar-thumb {
+            background: linear-gradient(
+                180deg,
+                #d5baff 0%,
+                #a98adf 45%,
+                #c4a5f3 100%
+            );
+            border-radius: 20px;
+            border: 3px solid #f4edff;
+            box-shadow: 0 0 8px rgba(169, 138, 223, 0.45);
+            transition: background 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .story-book-modal-content::-webkit-scrollbar-thumb:hover {
+            background: linear-gradient(
+                180deg,
+                #c5a3ff 0%,
+                #9872d5 50%,
+                #b28ce9 100%
+            );
+            box-shadow: 0 0 14px rgba(169, 138, 223, 0.75);
+        }
+
+        .story-book-page {
+            position: relative;
+            box-sizing: border-box;
+            width: 100%;
+            padding: clamp(35px, 5vw, 65px);
+            margin-bottom: 22px;
+            color: #51465d;
+            font-family: 'Cormorant Garamond', serif;
+            background:
+                radial-gradient(circle at 10% 10%, rgba(205,185,222,0.15), transparent 35%),
+                linear-gradient(135deg, #fffdf9, #f8f1f7);
+            border: 1px solid rgba(166,139,184,0.2);
+            border-radius: 5px;
+            box-shadow:
+                0 12px 35px rgba(91,69,145,0.09),
+                inset 0 0 45px rgba(145,117,157,0.05);
+            opacity: 0;
+            transform: translateY(35px);
+            transition:
+                opacity 0.8s ease,
+                transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+        }
+
+        .story-book-page.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .story-book-page:last-child {
+            margin-bottom: 0;
+        }
+
+        .story-book-page::before {
+            content: "";
+            position: absolute;
+            top: 22px;
+            left: 22px;
+            right: 22px;
+            bottom: 22px;
+            border: 1px solid rgba(166,139,184,0.2);
+            pointer-events: none;
+        }
+
+        .story-book-page-label {
+            display: block;
+            margin-bottom: 24px;
+            color: #9b83b8;
+            font-family: 'Manrope', sans-serif;
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 4px;
+        }
+
+        .story-book-page h3 {
+            margin: 0 0 28px;
+            color: #79618f;
+            font-size: clamp(34px, 5vw, 48px);
+            font-weight: 600;
+            line-height: 1.1;
+        }
+
+        .story-book-page p {
+            margin-bottom: 19px;
+            color: #62576a;
+            font-size: clamp(17px, 2vw, 21px);
+            line-height: 1.65;
+            text-align: left;
+        }
+
+        .story-book-page-number {
+            display: block;
+            margin-top: 35px;
+            color: #aa97ba;
+            font-family: 'Manrope', sans-serif;
+            font-size: 12px;
+            text-align: center;
+            letter-spacing: 3px;
+        }
+
+        .story-book-final {
+            text-align: center !important;
+            font-size: 34px !important;
+            color: #a58cba !important;
+            margin-top: 35px !important;
+        }
+
+        body.story-book-lock {
+            overflow: hidden;
+        }
+
+        @media (max-width: 700px) {
+            .story-book {
+                max-width: 100%;
+            }
+
+            .story-book-cover {
+                height: 320px;
+            }
+
+            .story-book-modal {
+                padding: 75px 10px 15px;
+            }
+
+            .story-book-modal-close {
+                top: 17px;
+                right: 17px;
+                width: 42px;
+                height: 42px;
+            }
+
+            .story-book-modal-content {
+                max-height: calc(100vh - 105px);
+                padding: 10px;
+            }
+
+            .story-book-page {
+                padding: 38px 27px;
+                margin-bottom: 14px;
+            }
+
+            .story-book-page::before {
+                top: 12px;
+                left: 12px;
+                right: 12px;
+                bottom: 12px;
+            }
+
+            .story-book-page-label {
+                font-size: 8px;
+                letter-spacing: 2px;
+                margin-bottom: 18px;
+            }
+
+            .story-book-page h3 {
+                font-size: 31px;
+                margin-bottom: 20px;
+            }
+
+            .story-book-page p {
+                font-size: 16px;
+                line-height: 1.55;
+                margin-bottom: 15px;
+            }
+
+            .story-book-page-number {
+                margin-top: 25px;
+            }
+
+            .story-book-final {
+                font-size: 27px !important;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .story-book-modal,
+            .story-book-page,
+            .story-book-cover,
+            .story-book-modal-close {
+                transition-duration: 0.01ms;
+            }
+        }
+    </style>
+
+    <script src="loading.js"></script>
+    <script src="main.js" defer></script>
+</head>
+<body>
+
+    <div class="welcome-screen" id="welcome-screen">
+        <div class="welcome-orb welcome-orb-one"></div>
+        <div class="welcome-orb welcome-orb-two"></div>
+        <div class="welcome-stars"></div>
+        <div class="welcome-content">
+            <span class="welcome-eyebrow">НАША ИСТОРИЯ ЗНАКОМСТВА</span>
+            <h1>У каждой истории<br>есть своё начало</h1>
+            <span class="welcome-heart">♡</span>
+            <p>А наша привела нас друг к другу</p>
+        </div>
+    </div>
+
+    <div class="site-shell" id="site-shell">
+
+        <header class="navbar">
+            <a href="main.html" class="brand">Арина <span>и</span> Тимур <i>♡</i></a>
+
+            <button class="menu-toggle" id="menu-toggle" aria-label="Открыть меню" aria-expanded="false">
+                <span></span>
+                <span></span>
+            </button>
+
+            <nav class="nav-links" id="nav-links">
+                <a href="main.html" class="nav-link">Главная</a>
+                <a href="about.html" class="nav-link active">О нас</a>
+                <a href="future.html" class="nav-link">Наше будущее</a>
+                <a href="quiz.html" class="nav-link">Тест</a>
+                <a href="game.html" class="nav-link">Мини-игра</a>
+            </nav>
+        </header>
+
+        <main>
+
+            <section class="hero section-reveal">
+                <div class="hero-background">
+                    <div class="hero-glow hero-glow-one"></div>
+                    <div class="hero-glow hero-glow-two"></div>
+                    <div class="hero-grid"></div>
+                </div>
+
+                <div class="hero-content">
+                    <div class="hero-label">
+                        <span class="label-star">✧</span>
+                        АРИНА И ТИМУР
+                        <span class="label-star">✧</span>
+                    </div>
+
+                    <h1>
+                        У каждой истории<br>
+                        есть своё <span>начало.</span>
+                        <em>Вот наша.</em>
+                    </h1>
+
+                    <p class="hero-description">
+                        Когда-то мы были просто двумя людьми,
+                        которые случайно встретились в огромном мире.
+                        Тогда мы ещё не знали, сколько всего нас ждёт впереди.
+                    </p>
+
+                    <a href="#our-story" class="primary-button">
+                        Узнать нашу историю
+                        <span>↗</span>
+                    </a>
+
+                    <div class="hero-bottom-note">
+                        <span class="note-line"></span>
+                        ДВЕ ИСТОРИИ, СТАВШИЕ ОДНОЙ
+                        <span class="note-line"></span>
+                    </div>
+                </div>
+
+                <div class="floating-star star-one">✦</div>
+                <div class="floating-star star-two">✧</div>
+                <div class="floating-star star-three">✦</div>
+                <div class="floating-star star-four">✧</div>
+
+                <div class="hero-scroll">
+                    <span>ЛИСТАЙ ВНИЗ</span>
+                    <div class="scroll-line"></div>
+                </div>
+            </section>
+
+            <section class="explore-section section-reveal" id="our-story">
+                <div class="section-heading">
+                    <span class="section-kicker">С ЧЕГО ВСЁ НАЧАЛОСЬ</span>
+                    <h2>Наша история</h2>
+                    <p>История о том, как мы однажды встретились и снова нашли друг друга.</p>
+                </div>
+
+                <div class="destination-grid">
+
+                    <article class="story-book" id="story-book">
+                        <button class="story-book-cover" id="story-book-open" type="button" aria-expanded="false">
+                            <span class="story-book-cover-inner">
+                                
+                                <span class="story-book-cover-title">Наша<br>история</span>
+                                <span class="story-book-cover-heart">♡</span>
+                                <span class="story-book-cover-subtitle">Арина и Тимур</span>
+                                <span class="story-book-cover-action">Открыть книгу ✧</span>
+                            </span>
+                        </button>
+                    </article>
+
+                </div>
+            </section>
+
+            <section class="gallery-section section-reveal">
+                <div class="section-heading">
+                    <span class="section-kicker">МОЯ ЛЮБИМАЯ АРИША</span>
+                    <h2>Человек, который <em>стал особенным</em></h2>
+                    <p>И среди всех людей именно ты стала той, кому я хочу посвящать эти страницы.</p>
+                </div>
+
+                <div class="gallery-grid">
+                    <article class="memory-card memory-card-large">
+                        <div class="memory-image-wrap">
+                            <img src="photos/arina_about1.JPG" alt="Улыбка Арины">
+                            <span class="image-sparkle sparkle-one">✧</span>
+                            <span class="image-sparkle sparkle-two">✦</span>
+                        </div>
+                        <div class="memory-caption">
+                            
+                            <h3>Та самая улыбка</h3>
+                            <p>«Мне хочется видеть её как можно чаще и делать всё, чтобы она никогда не исчезала».</p>
+                        </div>
+                    </article>
+
+                    <article class="memory-card memory-card-small">
+                        <div class="memory-image-wrap">
+                            <img src="photos/arina_about2.PNG" alt="Моя любимая Арина">
+                            <span class="image-sparkle sparkle-three">✧</span>
+                        </div>
+                        <div class="memory-caption">
+                            
+                            <h3>Моя Ариша</h3>
+                            <p>«Та, которой хочется говорить самые нежные слова и дарить всю свою любовь».</p>
+                        </div>
+                    </article>
+                </div>
+            </section>
+
+            <section class="time-section section-reveal">
+                <div class="section-heading">
+                    <span class="section-kicker">УЖЕ ПОЛГОДА ВМЕСТЕ</span>
+                    <h2>И это только <em>наше начало</em></h2>
+                    <p>Время идёт, а впереди у нас ещё столько историй, которые предстоит написать вместе.</p>
+                </div>
+
+                <div class="counter-card">
+                    <div class="counter-decoration counter-decoration-one">✧</div>
+                    <div class="counter-decoration counter-decoration-two">✦</div>
+
+                    <div class="counter-top">
+                        <span class="counter-heart">♡</span>
+                        <span>С 8 ИЮНЯ 2026 ГОДА</span>
+                        <span class="counter-heart">♡</span>
+                    </div>
+
+                    <div class="counter-date">08 · 06 · 2026</div>
+
+                    <div class="counter-bottom">
+                        Полгода нашей особенной истории
+                        <span>♡</span>
+                    </div>
+                </div>
+            </section>
+
+            <section class="explore-section section-reveal">
+                <div class="section-heading">
+                    <span class="section-kicker">И САМОЕ ГЛАВНОЕ</span>
+                    <h2>Я рад, что <em>это именно ты</em></h2>
+                    <p>
+                        Из всех случайностей, встреч и поворотов судьбы
+                        я особенно рад тому, что однажды мы нашли друг друга.
+                    </p>
+                </div>
+
+                <div class="gallery-note">
+                    <span>♡</span>
+                    И пусть это будет лишь первая глава нашей большой истории.
+                    <span>♡</span>
+                </div>
+            </section>
+
+        </main>
+
+    </div>
+
+    <div class="story-book-modal" id="story-book-modal" aria-hidden="true">
+        <button class="story-book-modal-close" id="story-book-close" type="button" aria-label="Закрыть книгу">×</button>
+
+        <div class="story-book-modal-content" id="story-book-content">
+
+            <section class="story-book-page">
+                <span class="story-book-page-label">ГЛАВА ПЕРВАЯ</span>
+                <h3>Случайная встреча</h3>
+
+                <p>Всё началось ещё осенью 2024 года, когда мы впервые встретились в WePlay. Тогда это было лишь мимолётное знакомство. Мы немного пересеклись, узнали о существовании друг друга, но вскоре перестали общаться. Казалось, что это всего лишь один из множества случайных эпизодов, который со временем просто останется где-то в прошлом.</p>
+
+                <p>Тогда мы даже представить не могли, что однажды наши пути снова пересекутся. Жизнь продолжалась, у каждого были свои дела, свои заботы и своя история. Мы не поддерживали связь, не знали, что происходит в жизни друг друга, и, возможно, уже совсем не думали о том давнем знакомстве.</p>
+
+                <p>Но иногда жизнь удивительным образом возвращает в неё людей, которые однажды уже встречались на нашем пути.</p>
+
+                <span class="story-book-page-number">♡ 01 ♡</span>
+            </section>
+
+            <section class="story-book-page">
+                <span class="story-book-page-label">ГЛАВА ВТОРАЯ</span>
+                <h3>Всё изменилось</h3>
+
+                <p>Именно 27 марта 2026 года всё изменилось. Мы снова начали общаться, но на этот раз всё оказалось совершенно иначе. То, что когда-то было мимолётным знакомством, постепенно стало чем-то гораздо более значимым. Мы начали узнавать друг друга по-настоящему, открывать свои характеры, делиться мыслями, улыбками, переживаниями и маленькими подробностями повседневной жизни.</p>
+
+                <p>Постепенно ты перестала быть просто человеком, с которым я когда-то случайно познакомился в игре. Ты стала человеком, чьих сообщений я ждал, о ком думал в течение дня и чьё присутствие начало занимать особенное место в моей жизни.</p>
+
+                <p>С каждым днём между нами становилось всё больше тепла, доверия и нежности. Обычное общение превращалось в нечто, что уже невозможно было воспринимать как простую случайность. Мы становились ближе, и однажды стало понятно, что между нами есть нечто гораздо большее.</p>
+
+                <span class="story-book-page-number">♡ 02 ♡</span>
+            </section>
+
+            <section class="story-book-page">
+                <span class="story-book-page-label">ГЛАВА ТРЕТЬЯ</span>
+                <h3>Начало нашего «мы»</h3>
+
+                <p>А 8 июня 2026 года мы официально стали парой.</p>
+
+                <p>Теперь, когда я вспоминаю всё это, мне особенно нравится мысль о том, что наши пути однажды уже пересекались, но настоящая история началась только спустя время. Возможно, тогда мы просто ещё не были готовы стать друг для друга кем-то особенным.</p>
+
+                <p>И если бы мне предложили прожить эту историю заново, я бы снова хотел пройти весь этот путь, чтобы в итоге встретить именно тебя.</p>
+
+                <p>Потому что самое прекрасное в нашей истории заключается не в том, как мы познакомились, а в том, что спустя время мы всё-таки нашли друг друга. ♡</p>
+
+                <span class="story-book-page-number">♡ 03 ♡</span>
+            </section>
+
+            <section class="story-book-page">
+                <span class="story-book-page-label">И ЭТО ТОЛЬКО НАЧАЛО</span>
+                <h3>Продолжение следует...</h3>
+
+                <p>У нашей истории ещё столько страниц впереди. Столько моментов, которые мы однажды будем вспоминать с улыбкой, столько мечтаний, которым ещё предстоит стать реальностью.</p>
+
+                <p>Я хочу, чтобы впереди у нас было много счастливых глав, наполненных любовью, нежностью, поддержкой и самыми тёплыми воспоминаниями.</p>
+
+                <p>И самое главное — я хочу писать все эти страницы вместе с тобой.</p>
+
+                <p class="story-book-final">Арина и Тимур ♡</p>
+
+                <span class="story-book-page-number">♡ 04 ♡</span>
+            </section>
+
+        </div>
+    </div>
+
+    <script>
+        (() => {
+            const openButton = document.getElementById("story-book-open");
+            const modal = document.getElementById("story-book-modal");
+            const closeButton = document.getElementById("story-book-close");
+            const content = document.getElementById("story-book-content");
+            const pages = Array.from(document.querySelectorAll("#story-book-modal .story-book-page"));
+
+            if (!openButton || !modal || !closeButton || !content || !pages.length) {
+                console.error("Не найдены элементы книги.");
+                return;
+            }
+
+            let observer;
+
+            function setupChapterAnimation() {
+                if (observer) {
+                    observer.disconnect();
+                }
+
+                observer = new IntersectionObserver(entries => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add("visible");
+                            observer.unobserve(entry.target);
+                        }
+                    });
+                }, {
+                    root: content,
+                    threshold: 0.12
+                });
+
+                pages.forEach((page, index) => {
+                    if (index === 0) {
+                        page.classList.add("visible");
+                    } else {
+                        observer.observe(page);
+                    }
+                });
+            }
+
+            function openBook() {
+                modal.classList.add("active");
+                modal.setAttribute("aria-hidden", "false");
+                openButton.setAttribute("aria-expanded", "true");
+                document.body.classList.add("story-book-lock");
+
+                content.scrollTop = 0;
+
+                pages.forEach(page => {
+                    page.classList.remove("visible");
+                });
+
+                setupChapterAnimation();
+                closeButton.focus();
+            }
+
+            function closeBook() {
+                modal.classList.remove("active");
+                modal.setAttribute("aria-hidden", "true");
+                openButton.setAttribute("aria-expanded", "false");
+                document.body.classList.remove("story-book-lock");
+
+                if (observer) {
+                    observer.disconnect();
+                }
+
+                openButton.focus();
+            }
+
+            openButton.addEventListener("click", openBook);
+            closeButton.addEventListener("click", closeBook);
+
+            document.addEventListener("keydown", event => {
+                if (!modal.classList.contains("active")) return;
+
+                if (event.key === "Escape") {
+                    closeBook();
+                }
+            });
+
+            modal.addEventListener("click", event => {
+                if (event.target === modal) {
+                    closeBook();
+                }
+            });
+        })();
+    </script>
+
+</body>
+</html>

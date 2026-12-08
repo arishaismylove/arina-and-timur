@@ -1,0 +1,134 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Наш маленький мир</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="loading.js"></script>
+</head>
+<body>
+
+    <div class="stars" id="stars"></div>
+    <div class="photo-stage" id="photo-stage"></div>
+
+    <main class="welcome">
+        <div class="loading-card">
+            <div class="heart-decoration">♡</div>
+
+            <p class="eyebrow">Сюрпризик загружается :)</p>
+
+            <h1>Что-то особенное<br>уже совсем близко...</h1>
+
+            <div class="progress-area">
+                <div class="progress-info">
+                    <span>Загрузка 😊</span>
+                    <span id="progress-percent">0%</span>
+                </div>
+
+                <div class="progress-track">
+                    <div class="progress-fill" id="progress-fill">
+                        <span class="progress-shine"></span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bottom-decoration">✧　♡　✧</div>
+
+            <div class="success-action" id="success-action">
+                <p class="love-message" id="loading-success-message">
+                    Юхуууу! Загрузилось!
+                </p>
+
+                <p class="success-title">Нажимай ♡</p>
+
+                <button class="success-button" id="success-button" type="button">
+                    Атятя!!!
+                </button>
+
+                <p class="love-message" id="love-message"></p>
+            </div>
+        </div>
+    </main>
+
+    <div class="dialog-overlay" id="dialog-overlay">
+        <div class="dialog-card">
+            <div class="question-panel" id="question-panel">
+                <div class="dialog-heart">♡</div>
+
+                <p class="dialog-eyebrow">Маленькая проверка</p>
+
+                <h2>Секретный вопрос</h2>
+
+                <p class="dialog-question">
+                    Кто самая красивая девушка на всём белом свете?
+                </p>
+
+                <form id="answer-form">
+                    <input
+                        type="text"
+                        id="answer-input"
+                        placeholder="Напиши ответ..."
+                        autocomplete="off"
+                        spellcheck="false"
+                        maxlength="20"
+                    >
+
+                    <p class="error-message" id="error-message" aria-live="polite"></p>
+
+                    <button class="dialog-button" type="submit" disabled>
+                        Войти ♡
+                    </button>
+                </form>
+            </div>
+
+            <div class="celebration-panel" id="celebration-panel" hidden>
+                <div class="cat-container">
+                    <div class="floating-heart heart-one">♡</div>
+                    <div class="floating-heart heart-two">♡</div>
+                    <div class="floating-heart heart-three">♡</div>
+                    <img class="celebration-gif" src="photos/bubu.gif" alt="Bubu">
+                </div>
+
+                <h2>Урааа! ❤️</h2>
+
+                <p class="celebration-message">
+                    Правильный ответ! Самая красивая девушка — это ты!
+                </p>
+
+                <div class="celebration-actions">
+                    <button class="dialog-button" id="continue-button" type="button">
+                        Погнали дальше ❤️
+                    </button>
+
+                    <button class="photo-button" id="show-photo-button" type="button">
+                        Посмотреть на самую красивую девушку на всём белом свете
+                    </button>
+                </div>
+            </div>
+
+            <div class="photo-panel" id="photo-panel" hidden>
+                <p class="dialog-eyebrow">Самая красивая на всём белом свете</p>
+
+                <h2>Это она ❤️</h2>
+                <p class="photo-arrow">↓</p>
+
+                <div class="portrait-frame">
+                    <img src="photos/arina17.JPG" alt="Самая красивая девушка на свете">
+                </div>
+
+                <button class="dialog-button back-button" id="back-button" type="button">
+                    Назад ♡
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
